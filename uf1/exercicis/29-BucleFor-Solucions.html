@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Solucions</title>
+    <meta name="description" content="Solucions">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../exercicis.js"></script>
+  </head>
+  <body>
+    <section>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">for (let i = 25; i &lt;= 100; i += 5) {<br>
+          &nbsp;&nbsp;&nbsp; console.log(i + " ");<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">// Múltiples de 2, 3 o 5<br>
+          for (let i = 1; i &lt;= 100; i++) {<br>
+          &nbsp;&nbsp;&nbsp; if (i % 2 == 0) console.log(i + " és múltiple de 2");<br>
+          &nbsp;&nbsp;&nbsp; if (i % 3 == 0) console.log(i + " és múltiple de 3");<br>
+          &nbsp;&nbsp;&nbsp; if (i % 5 == 0) console.log(i + " és múltiple de 5");<br>
+          }<br>
+          <br>
+          // Múltiples de 2, 3 i 5 (de tots)<br>
+          for (let i = 1; i &lt;= 100; i++) {<br>
+          &nbsp;&nbsp;&nbsp; if (i % 2 == 0 &amp;&amp; i % 3 == 0 &amp;&amp; i % 5 == 0)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; console.log(i + " és múltiple de 2, 3 i 5");<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">for (let i = 10; i &gt;= 0; --i) {<br>
+          &nbsp;&nbsp;&nbsp; console.log(i);<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">let n = parseInt(prompt("Introdueix un número enter positiu: "));<br>
+          <br>
+          for (let i = 1; i &lt;= 10; i++) {<br>
+          &nbsp;&nbsp;&nbsp; console.log(n + " x " + i + " = " + (n * i));<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">let min, max, maxIntents;<br>
+          let num, resposta = 0, intents = 0;<br>
+          <br>
+          do {<br>
+          &nbsp;&nbsp;&nbsp; do {<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; min = parseInt(prompt("Número més petit"));<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; max = parseInt(prompt("Número més gran"));<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; maxIntents = parseInt(prompt("Número màxim d'intents"));<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; // TODO: estaria bé avisar l'usuari que algun dels valor no és correcte<br>
+          &nbsp;&nbsp;&nbsp; } while(isNaN(min) || isNaN(max) || isNaN(maxIntents));<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; num = Math.floor(Math.random() * (max - min + 1) + min);<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; for (let i = 0; i &lt; maxIntents; i++) {<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; do {<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; resposta = parseInt(prompt("Introdueix un número entre " + min + " i " + max));<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; } while(isNaN(resposta));<br>
+          <br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ++intents;<br>
+          <br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (num &gt; resposta) alert("És més gran");<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (num &lt; resposta) alert("És més petit");<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else break;<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (resposta == num) alert("Has encertat en " + intents + " intents");<br>
+          &nbsp;&nbsp;&nbsp; else alert("Se t'han acabat els intents\nEra el " + num);<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; resposta = prompt("Vols tornar a jugar?").trim().toUpperCase();<br>
+          } while(resposta == "SI");</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">let n = parseInt(prompt("Quants asteriscos vols? "));<br>
+          <br>
+          let solucio = "";<br>
+          for (let i = 0; i &lt; n; i++) {<br>
+          &nbsp;&nbsp;&nbsp; solucio += "*";<br>
+          }<br>
+          console.log(solucio);<br>
+        </p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">let n = parseInt(prompt("Quants asteriscos vols? "));<br>
+          <br>
+          for (let i = 0; i &lt; n; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; for (let j = 0; j &lt;= i; j++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linia += "*";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <h6>Solució barres horitzontals</h6>
+        <p class="p_codi">const N1 = 8, N2 = 12, N3 = 5;<br>
+          <br>
+          console.log("Valors: " + N1 + ", " + N2 + " i " + N3);<br>
+          <br>
+          for (let i = 0; i &lt; 2; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; for (let j = 0; j &lt; N1; j++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linia += "#";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }<br>
+          for (let i = 0; i &lt; 2; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; for (let j = 0; j &lt; N2; j++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linia += "O";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }<br>
+          for (let i = 0; i &lt; 2; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; for (let j = 0; j &lt; N3; j++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linia += "X";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }</p>
+        <h6>Solució barres verticals invertides</h6>
+        <p class="p_codi">const N1 = 8, N2 = 12, N3 = 5;<br>
+          let max;<br>
+          <br>
+          console.log("Valors: " + N1 + ", " + N2 + " i " + N3);<br>
+          <br>
+          if (N1 &gt;= N2 &amp;&amp; N1 &gt;= N3) max = N1;<br>
+          else if (N2 &gt;= N1 &amp;&amp; N2 &gt;= N3) max = N2;<br>
+          else max = N3;<br>
+          <br>
+          for (let i = 0; i &lt; max; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; if (i &lt; N1) linia += "##### ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (i &lt; N2) linia += "OOOOO ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (i &lt; N3) linia += "XXXXX ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }</p>
+        <h6>Solució barres verticals</h6>
+        <p class="p_codi">const N1 = 8, N2 = 12, N3 = 5;<br>
+          let max;<br>
+          <br>
+          console.log("Valors: " + N1 + ", " + N2 + " i " + N3);<br>
+          <br>
+          if (N1 &gt;= N2 &amp;&amp; N1 &gt;= N3) max = N1;<br>
+          else if (N2 &gt;= N1 &amp;&amp; N2 &gt;= N3) max = N2;<br>
+          else max = N3;<br>
+          <br>
+          for (let i = 0; i &lt; max; i++) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; if (i &gt;= max - N1) linia += "##### ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (i &gt;= max - N2) linia += "OOOOO ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (i &gt;= max - N3) linia += "XXXXX ";<br>
+          &nbsp;&nbsp;&nbsp; else linia += "&nbsp;&nbsp;&nbsp;&nbsp; ";<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">for (let i = 1; i &lt;= 10; ++i) {<br>
+          &nbsp;&nbsp;&nbsp; let linia = "";<br>
+          &nbsp;&nbsp;&nbsp; for (let j = 1; j &lt;= 10; ++j) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linia += i * j;<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; console.log(linia);<br>
+          }</p>
+      </div>
+    </section>
+  </body>
+</html>

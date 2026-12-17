@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Moduls: importar i exportar">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Moduls: importar i exportar</header>
+    <section>
+      <h2>Importar i exportar</h2>
+      <p>Un mòdul pot utilitzar objectes d'altres mòduls (constants, variables, funcions...).<br>
+        Per poder-ho fer, cal que els mòduls indiquin quins dels seus objectes es poden utilitzar des d'altres mòduls (<em>export</em>), i des dels altres mòduls caldrà indicar quins objectes es volen utilitzar (<em>import</em>).</p>
+      <p class="p_important">Un mòdul pot exportar objectes i a la vegada importar objectes d'altres mòduls, però cal evitar referències circulars: si el mòdul <span class="c_arxiu">m1.js</span> importa objectes de <span class="c_arxiu">m2.js</span>, es poden produir errors si <span class="c_arxiu">m2.js</span> també importa objectes de <span class="c_arxiu">m1.js</span>.</p>
+      <h3>Declaració <em>export</em></h3>
+      <p><a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export">Referència detallada (MDN)<br>
+        </a></p>
+      <p>Els mòduls que contenen dades i/o mètodes que s'utilitzen en altres mòduls, utilitzen la paraula <span class="c_comanda">export</span> per indicar quins valors es poden exportar (quins es poden utilitzar en altres mòduls).</p>
+      <p>Es pot afegir <span class="c_comanda">export</span> al davant de la declaració de cada variable o funció que es vulgui exportar:</p>
+      <p class="p_codi"><strong>export</strong> const MIDA_H = 400;<br>
+        <strong>export</strong> const MIDA_V = 300;<br>
+        <br>
+        <strong>export</strong> function dibuixar(valors) {<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }</p>
+      <p>També es pot fer al final de tot:</p>
+      <p class="p_codi">const MIDA_H = 400;<br>
+        const MIDA_V = 300;<br>
+        <br>
+        function dibuixar(valors) {<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }<br>
+        <br>
+        <strong>export { MIDA_H, MIDA_V, dibuixar };</strong></p>
+      <h3>Declaració <em>import</em></h3>
+      <p><a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import">Referència detallada (MDN)<br>
+        </a></p>
+      <p>Els mòduls que utilitzen dades i/o mètodes d'altres mòduls utilitzen la paraula <span class="c_comanda">import</span> per indicar quins objectes s'importaran d'aquests mòduls. Els objectes que es volen importar s'han de posar entre claus <span class="c_comanda">{</span> i <span class="c_comanda">}</span> i separats per coma <span class="c_comanda">,</span>.<br>
+        La ruta de l'arxiu que es vol importar s'ha de posar de forma relativa (ha de començar per <span class="c_comanda">./</span> o <span class="c_comanda">../</span></p>
+      <p>Es poden importar només els valors necessaris:</p>
+      <p class="p_codi"><strong>import { MIDA_H, dibuixar } from "./dibu.js";</strong></p>
+      <p>Però si hi ha molts valors i es volen importar tots, es pot fer utilitzant un <em>namespace</em>:</p>
+      <p class="p_codi">import <strong>* as dibu</strong> from "./dibu.js";</p>
+      <p>En aquest cas, caldrà afegir el <em>namespace</em> <span class="c_comanda">dibu.</span> davant de qualsevol element de <span class="c_arxiu">dibu.js</span>:</p>
+      <p class="p_codi"><strong>dibu.</strong>dibuixar(objectes);</p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

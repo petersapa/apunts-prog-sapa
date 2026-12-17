@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Solucions</title>
+    <meta name="description" content="Solucions">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../exercicis.js"></script>
+  </head>
+  <body>
+    <section>
+      <p>Per provar les funcions de les solucions, es pot utilitzar el següent codi:</p>
+      <p class="p_desplegable p_codi"><br>
+        const terminal = document.getElementById("terminal");<br>
+        <br>
+        console.log("Caràcter aleatori entre A i Z: " + randomChar('A', 'Z'));<br>
+        console.log("Caràcter aleatori entre A-Z i a-z: " + randomChar2());<br>
+        <br>
+        let c = introChar("Introdueix una opció (a, b, c, A, B o C)", "abcABC");<br>
+        console.log("El caràcter introduït és: " + c);<br>
+        let opc = introChar2("Introdueix una opció (sumar, restar, multiplicar o dividir)", ["sumar", "restar", "multiplicar", "dividir"]);<br>
+        console.log("La opció seleccionada és: " + opc);<br>
+        <br>
+        let n = introIntMinMax("Introdueix un número entre 0 i 10", 0, 10);<br>
+        console.log("El número introduït és: " + n);</p>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">/**<br>
+          &nbsp;* Genera un caràcter aleatori entre 'charIni' i 'charFin', tots dos inclosos<br>
+          &nbsp;* @param {*} charIni Primer caràcter<br>
+          &nbsp;* @param {*} charFin Últim caràcter<br>
+          &nbsp;* @returns Un caràcter aleatori entre 'charIni' i 'charFin'<br>
+          &nbsp;*/<br>
+          function randomChar(charIni, charFin) {<br>
+          &nbsp;&nbsp;&nbsp; // Genera número aleatori entre 65 (A) i 90 (Z)<br>
+          &nbsp;&nbsp;&nbsp; let r = Math.floor(Math.random() * (charFin.charCodeAt(0) - charIni.charCodeAt(0) + 1) + charIni.charCodeAt(0));<br>
+          &nbsp;&nbsp;&nbsp; // Converteix el número a lletra i la restorna<br>
+          &nbsp;&nbsp;&nbsp; return String.fromCharCode(r);<br>
+          }<br>
+          <br>
+          /**<br>
+          &nbsp;* Genera un caràcter aleatori triat entre els d'un string<br>
+          &nbsp;* Es podria millorar passant el string amb els possibles caràcters<br>
+          &nbsp;* @returns Un caràcter aleatori<br>
+          &nbsp;*/<br>
+          function randomChar2() {<br>
+          &nbsp;&nbsp;&nbsp; const LLETRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";<br>
+          &nbsp;&nbsp;&nbsp; return LLETRES.charAt(Math.floor(Math.random() * LLETRES.length));<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">/**<br>
+          &nbsp;* Demana un caràcter (opció) a l'usuari i el retorna.<br>
+          &nbsp;* Si el caràcter no està entre les opcions, el torna a demanar<br>
+          &nbsp;* @param {*} pregunta Pregunta que se li farà a l'usuari<br>
+          &nbsp;* @param {*} opcions String amb les possibles opcions<br>
+          &nbsp;* @returns El caràcter (opció) triada<br>
+          &nbsp;*/<br>
+          function introChar(pregunta, opcions) {<br>
+          &nbsp;&nbsp;&nbsp; let r = prompt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; if (r) r = r.trim();<br>
+          &nbsp;&nbsp;&nbsp; while (!r || r.length != 1 || !opcions.includes(r)) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alert("No és cap d'aquestes opcions: " + opcions);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = prompt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (r) r = r.trim();<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return r;<br>
+          }<br>
+          <br>
+          /**<br>
+          &nbsp;* Demana una opció a l'usuari i la retorna.<br>
+          &nbsp;* Si l'opció no està entre les opcions possibles, la torna a demanar<br>
+          &nbsp;* @param {*} pregunta Pregunta que se li farà a l'usuari<br>
+          &nbsp;* @param {*} opcions Array de strings amb les possibles opcions<br>
+          &nbsp;* @returns Opció triada<br>
+          &nbsp;*/<br>
+          function introChar2(pregunta, opcions) {<br>
+          &nbsp;&nbsp;&nbsp; let r = prompt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; if (r) r = r.trim();<br>
+          &nbsp;&nbsp;&nbsp; while (!r || !opcions.includes(r)) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = prompt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (r) r = r.trim();<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return r;<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">/**<br>
+          &nbsp;* Demana un número fins que sigui correcte<br>
+          &nbsp;* @param {*} pregunta Pregunta que se li farà a l'usuari<br>
+          &nbsp;* @returns Valor introduït<br>
+          &nbsp;*/<br>
+          function introInt(pregunta) {<br>
+          &nbsp;&nbsp;&nbsp; let r = parseInt(prompt(pregunta));<br>
+          &nbsp;&nbsp;&nbsp; while (isNaN(r)) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alert("No has introduït cap número")<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = parseInt(prompt(pregunta));<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return r;<br>
+          }<br>
+          <br>
+          /**<br>
+          &nbsp;* Demana un número entre 'min' i 'max' fins que sigui correcte<br>
+          &nbsp;* @param {*} pregunta Pregunta que se li farà a l'usuari<br>
+          &nbsp;* @param {*} min Valor mínim<br>
+          &nbsp;* @param {*} max Valor màxim<br>
+          &nbsp;* @returns Valor introduït<br>
+          &nbsp;*/<br>
+          function introIntMinMax(pregunta, min, max) {<br>
+          &nbsp;&nbsp;&nbsp; let r = introInt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; while (r &lt; min || r &gt; max) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alert(`El valor ha d'estar entre ${min} i ${max}`);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r = introInt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return r;<br>
+          }</p>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Progamació modular en JavaScript">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Progamació modular en JavaScript</header>
+    <section>
+      <h2>Programació modular</h2>
+      <p>Quan una aplicació creix massa, convé dividir el codi en diversos arxius.<br>
+        Convé fer la separació de forma raonada, posant en un mateix arxiu les variables i mètodes que tinguin alguna relació entre ells.</p>
+      <p> Normalment, un dels arxius serà el mòdul principal, que utilitzarà els mètodes i les variables d'altres mòduls.<br>
+        Un mòdul és un arxiu <strong>.js</strong> que conté declaracions <span class="c_comanda">export</span> i/o <span class="c_comanda">import</span>.</p>
+      <p><a target="_blank" rel="noopener" href="https://www.w3schools.com/js/js_modules.asp">Referència</a></p>
+      <h3>Avantatges de la utilització de mòduls</h3>
+      <p>La programació amb mòduls permet dividir l'aplicació en parts més petites i manejables.</p>
+      <p>Els mòduls sempre s'interpreten en <strong>mode estricte</strong>: no cal afegir <span class="c_comanda">"use strict";</span> al principi.</p>
+      <p>Només cal posar una etiqueta <span class="c_comanda">&lt;script&gt;</span> per carregar el mòdul principal: els altres mòduls es carreguen des d'aquest utilitzant <span class="c_comanda">import</span>.</p>
+      <h3>Com carregar el mòdul principal</h3>
+      <p>En l'etiqueta <span class="c_comanda">&lt;script&gt;</span> s'ha de substituir l'atribut <span class="c_comanda">defer</span> per l'atribut <span class="c_comanda">type="module"</span>.</p>
+      <p>No cal afegir l'atribut <span class="c_comanda">defer</span> perquè, amb <span class="c_comanda">type="module"</span>, els mòduls no s'executen fins que s'ha carregat la pàgina<span style="color: blue;">.</span></p>
+      <p class="p_codi">&lt;!doctype html&gt;<br>
+        &lt;html lang="ca"&gt;<br>
+        &nbsp;&nbsp;&nbsp; &lt;head&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;title&gt;Aplicació&lt;/title&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;meta charset="UTF-8" /&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;script <strong>type="module"</strong> src="aplicacio.js"&gt;&lt;/script&gt;<br>
+        &nbsp;&nbsp;&nbsp; &lt;/head&gt;<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; &lt;body&gt; ... &lt;/body&gt;<br>
+        &lt;/html&gt;</p>
+      <p class="p_important">Si s'intenta executar una aplicació amb mòduls en local (<span class="c_arxiu">file://...</span>), es pot produir un error de tipus&nbsp; <strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>).<br>
+        Per evitar aquest error, les aplicacions que utilitzen mòduls sempre s'han d'executar a través d'un servidor, encara que sigui virtual (Live Server o similar en VS Code).</p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

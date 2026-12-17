@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Solucions</title>
+    <meta name="description" content="Solucions">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../exercicis.js"></script>
+  </head>
+  <body>
+    <section>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">// CONVERTIR SEGONS<br>
+          function convertirSegons() {<br>
+          &nbsp;&nbsp;&nbsp; let segons = introIntMinMax("Introdueix els segons: ", 0, 359999);<br>
+          &nbsp;&nbsp;&nbsp; let hms = formatarHMS(segons);<br>
+          &nbsp;&nbsp;&nbsp; mostrarHMS(segons, hms);<br>
+          &nbsp;&nbsp;&nbsp; // Les dues últimes línies es poden juntar en una:<br>
+          &nbsp;&nbsp;&nbsp; // mostrarHMS(segons, formatarHMS(segons));<br>
+          }<br>
+          <br>
+          // Introduir un número enter<br>
+          function introInt(pregunta) {<br>
+          &nbsp;&nbsp;&nbsp; let valor = parseInt(prompt(pregunta));<br>
+          &nbsp;&nbsp;&nbsp; while (isNaN(valor)) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alert("Error: has d'introduir un número enter");<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return valor;<br>
+          }<br>
+          <br>
+          // Introduir un número enter entre dos valors<br>
+          function introIntMinMax(pregunta, min, max) {<br>
+          &nbsp;&nbsp;&nbsp; let valor;<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; if (min &gt; max) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; let t = min;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; min = max;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; max = t;<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; valor = introInt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; while (valor &lt; min || valor &gt; max) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alert("Error: has d'introduir un número entre " + min + " i " + max);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; valor = introInt(pregunta);<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; return valor;<br>
+          }<br>
+          <br>
+          function formatarHMS(segonsTotals) {<br>
+          &nbsp;&nbsp;&nbsp; let minutsTotals;<br>
+          &nbsp;&nbsp;&nbsp; let segons, minuts, hores;<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; segons = segonsTotals % 60;<br>
+          &nbsp;&nbsp;&nbsp; minutsTotals = Math.floor(segonsTotals / 60);<br>
+          &nbsp;&nbsp;&nbsp; minuts = minutsTotals % 60;<br>
+          &nbsp;&nbsp;&nbsp; hores = Math.floor(minutsTotals / 60);<br>
+          <br>
+          &nbsp;&nbsp;&nbsp; return dosDigits(hores) + ":" + dosDigits(minuts) + ":" + dosDigits(segons);<br>
+          }<br>
+          <br>
+          function dosDigits(n) {<br>
+          &nbsp;&nbsp;&nbsp; if (n &lt; 10) return "0" + n;<br>
+          &nbsp;&nbsp;&nbsp; else return "" + n;<br>
+          &nbsp;&nbsp;&nbsp; // També es podria fer utilitzant l'operador ternari:<br>
+          &nbsp;&nbsp;&nbsp; // return n &lt; 10 ? "0" + n : "" + n;<br>
+          }<br>
+          <br>
+          function mostrarHMS(segons, hms) {<br>
+          &nbsp;&nbsp;&nbsp; alert(segons + " segons equivalen a " + hms);<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">// ÉS ANY DE TRASPÀS<br>
+          function anyTraspas() {<br>
+          &nbsp;&nbsp;&nbsp; mostrarAnyTraspas(2000, esAnyTraspas(2000));<br>
+          &nbsp;&nbsp;&nbsp; mostrarAnyTraspas(2020, esAnyTraspas(2020));<br>
+          &nbsp;&nbsp;&nbsp; mostrarAnyTraspas(2100, esAnyTraspas(2100));<br>
+          &nbsp;&nbsp;&nbsp; mostrarAnyTraspas(2222, esAnyTraspas(2222));<br>
+          }<br>
+          <br>
+          function esAnyTraspas(any) {<br>
+          &nbsp;&nbsp;&nbsp; if (any % 400 == 0) return true;<br>
+          &nbsp;&nbsp;&nbsp; else if (any % 100 == 0) return false;<br>
+          &nbsp;&nbsp;&nbsp; else if (any % 4 == 0) return true;<br>
+          &nbsp;&nbsp;&nbsp; else return false;<br>
+          }<br>
+          <br>
+          function mostrarAnyTraspas(any, esTraspas) {<br>
+          &nbsp;&nbsp;&nbsp; alert("L'any " + any + (esTraspas ? "" : " NO") + " és any de traspàs");<br>
+          }</p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">// DIA SETMANA<br>
+          function diaSetmana() {<br>
+          &nbsp;&nbsp;&nbsp; alert(diaSetmana(1));<br>
+          &nbsp;&nbsp;&nbsp; alert(diaSetmana(3));<br>
+          &nbsp;&nbsp;&nbsp; alert(diaSetmana(6));<br>
+          &nbsp;&nbsp;&nbsp; alert(diaSetmana(8));<br>
+          }<br>
+          <br>
+          function diaSetmanaAmbSwitch(dia) {<br>
+          &nbsp;&nbsp;&nbsp; let ds;<br>
+          &nbsp;&nbsp;&nbsp; switch(dia) {<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 1: ds = "Dilluns"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 2: ds = "Dimarts"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 3: ds = "Dimecres"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 4: ds = "Dijous"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 5: ds = "Divendres"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 6: ds = "Dissabte"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 7: ds = "Diumenge"; break;<br>
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; default: ds = "El dia ha d’estar entre 1 i 7";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; return ds;<br>
+          }<br>
+          <br>
+          function diaSetmana(dia) {<br>
+          &nbsp;&nbsp;&nbsp; if (dia &gt;= 1 &amp;&amp; dia &lt;= 7) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (dia == 1) return "Dilluns";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (dia == 2) return "Dimarts";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (dia == 3) return "Dimecres";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (dia == 4) return "Dijous";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (dia == 5) return "Divendres";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (dia == 6) return "Dissabte";<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else return "Diumenge";<br>
+          &nbsp;&nbsp;&nbsp; } else {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return "El dia ha d’estar entre 1 i 7";<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          }<br>
+        </p>
+      </div>
+      <div class="sol">
+        <h3>Solució</h3>
+        <p class="p_codi">// DIES MES<br>
+          function diesMes() {<br>
+          &nbsp;&nbsp;&nbsp; mostrarDiesMes(diesMes(1, 2000), 1, 2000);<br>
+          &nbsp;&nbsp;&nbsp; mostrarDiesMes(diesMes(2, 2020), 2, 2020);<br>
+          &nbsp;&nbsp;&nbsp; mostrarDiesMes(diesMes(4, 2100), 4, 2100);<br>
+          &nbsp;&nbsp;&nbsp; mostrarDiesMes(diesMes(2, 2222), 2, 2222);<br>
+          }<br>
+          <br>
+          function diesMes(mes, any) {<br>
+          &nbsp;&nbsp;&nbsp; if (mes &gt;= 1 &amp;&amp; mes &lt;= 12) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (mes == 1 || mes == 3 || mes == 5 || mes == 7 || mes == 8 || mes == 10 || mes == 12)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 31;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (mes == 4 || mes == 6 || mes == 9 || mes == 11)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 30;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (esAnyTraspas(any)) return 29;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else return 28;<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+          &nbsp;&nbsp;&nbsp; } else {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return -1;<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          }<br>
+          <br>
+          function mostrarDiesMes(dies, mes, any) {<br>
+          &nbsp;&nbsp;&nbsp; if (dies == -1) alert("El mes ha d'estar entre 1 i 12");<br>
+          &nbsp;&nbsp;&nbsp; else alert("El mes " + mes + " de l'any " + any + " te " + dies + " dies");<br>
+          }<br>
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

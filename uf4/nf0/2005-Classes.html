@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Classes en Java">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Classes en Java</header>
+    <section>
+      <h2>Classes amb mètodes i funcions estàtiques</h2>
+      <div class="p_important">
+        <p>Els membres de la classe s'han de definir posant el modificador <em><strong>static</strong></em> al davant.<br>
+          Els membres dels objectes no porten aquest modificador.</p>
+        <p>Els atributs estàtics pertanyen a la classe (es podria dir que són comuns a tots els objectes).<br>
+          Els mètodes estàtics no poden accedir als mètodes ni atributs no estàtics.</p>
+        <p>Per accedir a un membre estàtic es pot utilitzar el nom de la classe o un objecte de la classe.<br>
+          Per accedir a un membre no estàtic cal utilitzar un objecte de la classe.</p>
+      </div>
+      <h3>Definició de classes estàtiques</h3>
+      <p>L'estructura serà la mateixa que s'ha utilitzat fins ara:</p>
+      <p class="p_codi">public class <strong>NomClasse</strong> {<br>
+        &nbsp;&nbsp;&nbsp; // Dades globals de la classe (si cal)<br>
+        &nbsp;&nbsp;&nbsp; // Mètodes de la classe (estàtics)<br>
+        &nbsp;&nbsp;&nbsp; <strong>public static void f1()</strong> {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; // Codi de la funció f1<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }</p>
+      <p>L'única diferència és que les noves classes no tindran la funció <span class="c_comanda">main()</span>.</p>
+      <p>De moment, els mètodes seran estàtics, com els què s'han utilitzat fins ara, però també han de ser públics, per poder accedir des d'altres classes.</p>
+      <h3>Utilització de les funcions d'una classe des d'altres classes</h3>
+      <p>Quan es crida un mètode estàtic des d'una classes diferent, caldrà afegir al davant del nom de la funció el nom de la classe que conté la funció i un punt:</p>
+      <p class="p_codi">public class Main {<br>
+        &nbsp;&nbsp;&nbsp; public static void main(final String[] args) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>NomClasse.f1();</strong><br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }</p>
+      <h3>Canviar el nom d'una classe</h3>
+      <p>La majoria d'IDEs tenen alguna opció que serveix per fer canvis que afecten a diverses parts d'un projecte, per exemple, canviar el nom d'una variable, d'una funció o d'una classe.</p>
+      <p>Aquesta opció s'anomena <strong>refactoritzar</strong>.</p>
+      <p>En el cas de VSCode<em></em>, es pot fer seleccionant el nom de la variable, funció o classe, i prémer la tecla <kbd>F2</kbd>.<br>
+        Després només cal escriure el nou nom i prémer la tecla <kbd>Intro</kbd>.</p>
+      <p></p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

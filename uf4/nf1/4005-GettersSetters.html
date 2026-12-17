@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Getters i Setters">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Getters i Setters</header>
+    <section>
+      <h2>Mètodes d'accés: g<em>etters</em> i s<em>etters</em></h2>
+      <p>Com hem vist a l'apartat anterior, la regla general de l'encapsulació ens diu que els atributs d'una classe NO han de ser públics.<br>
+        Però, què passa si necessitem llegir o modificar aquestes dades des de fora de la classe de manera segura?</p>
+      <p>Per resoldre això utilitzem els mètodes d'accés:</p>
+      <ul>
+        <li><strong><em>Getter</em> (mètode de lectura)</strong>: permet obtenir el valor d'un atribut privat.</li>
+        <li><strong><em>Setter</em> (mètode d'escriptura)</strong>: permet modificar el valor d'un atribut privat, sovint aplicant validacions per garantir la consistència de les dades.</li>
+      </ul>
+      <p>A JavaScript, tenim dues maneres diferents d'implementar-los:</p>
+      <ol>
+        <li>Com a mètodes tradicionals de classe (funcions clàssiques com <strong>getEdat()</strong> i <strong>setEdat()</strong>).</li>
+        <li>Com a propietats d'accés utilitzant les paraules reservades <strong>get</strong> i <strong>set</strong> de ECMAScript.</li>
+      </ol>
+      <div class="p_important">
+        <p>Els <em>setters</em> tenen una utilitat molt important: verificar les dades abans de modificar-les!</p>
+        <p class="p_codi">setEdat(novaEdat) {<br>
+          &nbsp;&nbsp;&nbsp; if (novaEdat &gt;= 0 &amp;&amp; novaEdat &lt; 120) { // Validació de consistència<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#edat = novaEdat;<br>
+          &nbsp;&nbsp;&nbsp; } else {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; throw new Error("L'edat inserida no és vàlida.");<br>
+          &nbsp;&nbsp;&nbsp; }<br>
+          }</p>
+      </div>
+      <h3>Diferència de sintaxi: Mètodes tradicionals vs Paraules clau get/set</h3>
+      <p>La diferència principal no és el que fan internament, sinó com es criden des de fora de la classe:</p>
+      <ul>
+        <li><strong>Mètodes tradicionals (getEdat() / setEdat())</strong>: són funcions normals.<br>
+          Per utilitzar-les cal afegir els parèntesis <strong>()</strong> per executar la funció.</li>
+        <li><strong>Paraules clau (get edat() / set edat())</strong>: actuen com a "falsos atributs".<br>
+          Des de fora s'utilitzen com si fossin variables públiques (sense parèntesis), però internament executen codi privat.</li>
+      </ul>
+      <p class="p_codi">class Persona {<br>
+        &nbsp;&nbsp;&nbsp; #nom;<br>
+        &nbsp;&nbsp;&nbsp; #edat;<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; constructor(nom, edat) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#nom = nom;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#edat = edat;<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; <strong>// 1. OPCIÓ CLÀSSICA: Mètodes tradicionals</strong><br>
+        &nbsp;&nbsp;&nbsp; getEdat() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return this.#edat;<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; setEdat(novaEdat) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (novaEdat &gt;= 0 &amp;&amp; novaEdat &lt; 120) { // Validació de consistència<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#edat = novaEdat;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; } else {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; throw new Error("L'edat inserida no és vàlida.");<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; <strong>// 2. OPCIÓ MODERNA: Paraules reservades 'get' i 'set'</strong><br>
+        &nbsp;&nbsp;&nbsp; get edat() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return this.#edat;<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; set edat(novaEdat) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (novaEdat &gt;= 0 &amp;&amp; novaEdat &lt; 120) { // Validació de consistència<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#edat = novaEdat;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; } else {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; throw new Error("L'edat inserida no és vàlida.");<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }</p>
+      <h5>Exemple d'utilització de <em>getters</em> i <em>setters</em></h5>
+      <p>Què es pot fer:</p>
+      <p class="p_codi">const alumne = new Persona("Marta", 19);<br>
+        <br>
+        <strong>// Amb mètodes tradicionals</strong><br>
+        console.log(alumne.getEdat()); // Retorna 19 (cal posar parèntesis)<br>
+        alumne.setEdat(20);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Modifica l'atribut privat intern<br>
+        <br>
+        <strong>// Amb 'get' i 'set'</strong><br>
+        console.log(alumne.nom);&nbsp;&nbsp; &nbsp; &nbsp; // Retorna "Marta" (SENSE parèntesis, actua com a atribut)<br>
+        alumne.nom = "Maria";&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Modifica l'atribut privat intern (crida internament al 'set edat()')</p>
+      <p>Què NO es pot fer:<br>
+      </p>
+      <p class="p_codi">const alumne = new Persona("Marta", 19);<br>
+        <br>
+        console.log(alumne.edat()); // <strong>ERROR: edat() no és una funció de la classe Persona</strong><br>
+        alumne.edat(30); &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; // <strong>ERROR: edat() no és una funció de la classe Persona</strong><br>
+        <br>
+        alumne.setEdat = 30; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; // <strong>NO DONA ERROR PERÒ SUBSTITUEIX UNA FUNCIÓ INTERNA PER UN VALOR</strong><br>
+        alumne.edat = -5; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // <strong>Es produirà una excepció (cal tractar-la amb try/catch</strong><br>
+      </p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

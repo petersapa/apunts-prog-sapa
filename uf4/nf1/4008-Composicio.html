@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Introducció a la programació orientada a objectes">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Introducció a la programació orientada a objectes</header>
+    <section>
+      <h2>Objectes compostos</h2>
+      <p>Sovint, en el mon real, hi ha objectes que estan formats per altres objectes.<br>
+        Per exemple, un cotxe està format pel motor, l'habitacle...</p>
+      <p>La POO també permet crear classes (i objectes) que estiguin formats per altres objectes.<br>
+        En la classe composta cal incloure un o més atributs que siguin objectes d'altres classes.<br>
+        Al constructor se li passaran els objectes de les classes que el componen.</p>
+      <p class="p_codi">class Motor {<br>
+        &nbsp;&nbsp;&nbsp; #nCilindres;<br>
+        &nbsp;&nbsp;&nbsp; #cilindrada;<br>
+        &nbsp;&nbsp;&nbsp; #potència;<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }</p>
+      <p class="p_codi">class Habitacle {<br>
+        &nbsp;&nbsp;&nbsp; #nPlaces;<br>
+        &nbsp;&nbsp;&nbsp; #aireCondicionat;<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }</p>
+      <p class="p_codi"><strong>// Classe composta</strong><br>
+        class Cotxe {<br>
+        &nbsp;&nbsp;&nbsp; #preu;<br>
+        &nbsp;&nbsp;&nbsp; <strong>#motor;</strong><br>
+        &nbsp;&nbsp;&nbsp; <strong>#habitacle;</strong><br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        &nbsp;&nbsp;&nbsp; <br>
+        &nbsp;&nbsp;&nbsp; // Constructor<br>
+        &nbsp;&nbsp;&nbsp; <strong>constructor(motor, habitacle, preu) {</strong><br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#motor = motor;<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#habitacle habitacle;<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#preu = preu;<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }<br>
+      </p>
+      <h3>Crear objectes compostos</h3>
+      <p>Per crear un cotxe, abans s'hauran de crear uns quants objectes dels tipus que el componen:</p>
+      <p class="p_codi"><strong>// Crear diferents components</strong><br>
+        const m1 = new Motor(8, 1600, 120);<br>
+        const m2 = new Motor(8, 1200, 85);<br>
+        ...<br>
+        const h1 = new Habitacle(3, false);<br>
+        const h2 = new Habitacle(5, true);<br>
+        ...<br>
+        <br>
+        <strong>// Crear cotxes combinant components</strong><br>
+        const c1 = new Cotxe(m1, h1, 25000);<br>
+        const c2 = new Cotxe(m1, h2, 30000);<br>
+        const c3 = new Cotxe(m2, h2, 35000);<br>
+        ...</p>
+      <h2>Conjunts d'objectes</h2>
+      <p>També es poden trobar objectes formats per un o més conjunts d'objectes del mateix tipus.<br>
+        Per exemple, un institut està format per un conjunt de professors i un conjunt d'alumnes.</p>
+      <p>Aquests casos es resolen creant un <em>array</em> (o qualsevol conjunt de dades) amb elements del mateix tipus.<br>
+        Aquests <em>arrays</em> es poden inicialitzar de forma global o passant paràmetres en el constructor.<br>
+        També acostumen a tenir mètodes per guardar objectes del tipus corresponent en els <em>arrays</em>.</p>
+      <p class="p_codi">class Alumne {<br>
+        &nbsp;&nbsp;&nbsp; #idAlu;<br>
+        &nbsp;&nbsp;&nbsp; #nom;<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }</p>
+      <p class="p_codi">class Professor {<br>
+        &nbsp;&nbsp;&nbsp; #nom;<br>
+        &nbsp;&nbsp;&nbsp; #departament;<br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        }</p>
+      <p class="p_codi"><strong>// Classe composta amb atributs que són conjunts de dades</strong><br>
+        class Institut {<br>
+        &nbsp;&nbsp;&nbsp; #nom;<br>
+        &nbsp;&nbsp;&nbsp; <strong>#alumnes;</strong><br>
+        &nbsp;&nbsp;&nbsp; <strong>#professors;</strong><br>
+        &nbsp;&nbsp;&nbsp; ...<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; // Constructor<br>
+        &nbsp;&nbsp;&nbsp; <strong>constructor(nom)</strong> {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#nom = n;<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#alumnes = [];<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#professors = [];<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; // Mètodes<br>
+        &nbsp;&nbsp;&nbsp; <strong>afegirAlumne(a)</strong> {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#alumnes.push(a);<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; <strong>afegirProfessor(p)</strong> {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.#professors.push(p);<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }</p>
+      <p>En el següent exemple, es crea un institut i s'afegeixen alumnes i profes:</p>
+      <p class="p_codi"><strong>// Crear institut</strong><br>
+        const sapa = new Institut("Ins. Sa Palomera");<br>
+        <strong>// Afegir alumne</strong><br>
+        sapa.afegirAlumne(new Alumne("1234", "Joanet de Culestret"));<br>
+        <strong>// Afegir profe</strong><br>
+        sapa.afegirProfessor(new Professor("Perico Chico", "Cicles d'informàtica"));</p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

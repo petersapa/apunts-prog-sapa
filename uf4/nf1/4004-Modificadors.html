@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Introducció a la programació orientada a objectes">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Introducció a la programació orientada a objectes</header>
+    <section>
+      <h2>Abast dels membres d'una classe</h2>
+      <p>Depenent del <strong>modificador d'accés</strong> amb el qual es defineixin, poden ser:</p>
+      <ul>
+        <li><strong>privat (#)</strong>: només permet l'accés des de dins de la mateixa classe.</li>
+        <li><strong>public</strong>: permet l'accés des de qualsevol lloc.</li>
+      </ul>
+      <p class="p_codi">const persona = new Persona("Pere Pi", 35);<br>
+        console.log(persona.#nom); // <strong>ERROR: els atributs privats només es poden utilitzar dins de la classe</strong><br>
+        persona.#edat = 22; // <strong>ERROR: els atributs privats només es poden modificar dins de la classe</strong><br>
+        persona.edat = 40; // <strong>NO DONA ERROR PERÒ TAMPOC MODIFICA EL VALOR (crea una atribut públic)</strong><br>
+        console.log(persona.toString()); // <strong>Mostrarà el nom i l'edat originals (35)</strong></p>
+      <ul>
+      </ul>
+      <h3>Encapsulació i ocultació de la informació</h3>
+      <p>Aquesta no és una característica exclusiva de la POO.</p>
+      <h5>Avantatges de l'encapsulació i ocultació</h5>
+      <ul>
+        <li><strong>Facilitar el manteniment</strong>: els canvis interns en una classe no afecten a la resta del programa mentre no es canviï la funcionalitat dels mètodes accessibles.<br>
+          Es poden fer millores o reestructuració de les dades internes sense que això afecti externament.</li>
+        <li><strong>Garantir que les dades siguin consistents</strong>: si només es poden modificar utilitzant mètodes propis, es poden fer comprovacions.</li>
+      </ul>
+      <p>Consisteix en fer que alguns atributs i/o mètodes d'una classe no estiguin accessibles des d'altres classes.</p>
+      <p>Això s'aconsegueix utilitzant els modificadors d'accés que s'han vist abans.</p>
+      <p>La <strong>regla general</strong> per utilitzar aquests modificadors és:</p>
+      <ul>
+        <li>els atributs NO han de ser públics;</li>
+        <li>els mètodes que s'hagin de poder utilitzar des d'altres classes, normalment seran públics;</li>
+        <li>per a la resta, es posarà privat <strong>(#)</strong> o public<strong></strong> depenent des d'on s'hagi d'accedir, però sempre ha de ser el més restrictiu possible.</li>
+      </ul>
+      <h2>Altres modificadors dels membres d'una classe</h2>
+      <ul>
+        <li><strong><em>static</em></strong>: indica que es tracta d'un membre (atribut o mètode) de la classe, no dels objectes.</li>
+      </ul>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

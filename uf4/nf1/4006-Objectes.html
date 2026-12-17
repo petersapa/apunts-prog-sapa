@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Classes i objectes">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Classes i objectes</header>
+    <section>
+      <h2>Crear i treballar amb objectes</h2>
+      <h3>Constructor d'objectes</h3>
+      <p>Al definir una classe amb la qual es puguin crear objectes, cal definir els atributs, un constructor (una funció amb el nom 'constructor' i, opcionalment, paràmetres que defineixen les característiques de l'objecte):</p>
+      <p class="p_codi">class Persona {<br>
+        &nbsp;&nbsp;&nbsp; // En JS modern, el símbol '#' indica que es tracta d'un atribut o mètode privat<br>
+        &nbsp;&nbsp;&nbsp; <strong>#</strong>nom;<br>
+        &nbsp;&nbsp;&nbsp; <strong>#</strong>edat;<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; // El constructor en JS es defineix amb la paraula reservada 'constructor'<br>
+        &nbsp;&nbsp;&nbsp; <strong>constructor</strong>(nom, edat) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#nom = nom;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.#edat = edat;<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        <br>
+        &nbsp;&nbsp;&nbsp; toString() {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; return "Nom: " + this.#nom + "\nEdat: " + this.#edat;<br>
+        &nbsp; }<br>
+        }</p>
+      <h3>Crear objectes</h3>
+      <p>Per crear objectes d'una classe cal definir una variable de la classe corresponent, utilitzar la paraula <span class="c_comanda">new</span> i cridar el <strong>constructor</strong> de la classe amb els paràmetres adequats:</p>
+      <p class="p_codi">let <strong>persona1</strong> = <strong>new Persona("Mary", 18)</strong>;<br>
+        let <strong>persona2</strong> = <strong>new Persona("Peter", 20)</strong>;</p>
+      <h3>Utilitzar els objectes</h3>
+      <p>Per utilitzar els mètodes d'un objecte, s'ha de posar al davant el nom de la variable que el conté.</p>
+      <p class="p_codi"><strong>console.log(persona1.toString())</strong>;<br>
+        <strong><strong>console.log(</strong>persona2.</strong><strong>toString())</strong>;</p>
+      <h2>Paraules especials relacionades amb els objectes</h2>
+      <h3>La paraula reservada <em>this</em></h3>
+      <p>Aquesta paraula es refereix al mateix objecte i s'utilitza per distingir els atributs de l'objecte de les variables locals que tenen el mateix nom:</p>
+      <p class="p_codi">constructor(nom, edat) {<br>
+        &nbsp;&nbsp;&nbsp; <strong>this.</strong>#nom = nom;<br>
+        &nbsp;&nbsp;&nbsp; <strong>this.</strong>#edat = edat;<br>
+        }<br>
+      </p>
+      <h3>La paraula reservada <em>null</em></h3>
+      <p>Aquest és el valor que han de prendre les variables quan no estan assignades a cap objecte.<br>
+        Si s'intenta fer alguna operació amb un valor nul, es produirà l'excepció <strong>NullPointerException</strong>:</p>
+      <p class="p_codi">let p = null;<br>
+        if (p == null) console.log("La variable no està assignada a cap objecte");<br>
+        console.log(p.mostrarDadesPersona());&nbsp;&nbsp; // <strong>NullPointerException</strong> </p>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

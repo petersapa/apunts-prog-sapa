@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>.</title>
+    <meta name="description" content="Introducció a la programació orientada a objectes">
+    <meta name="keywords" content="">
+    <meta name="author" content="Pere Sánchez">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../apunts.css" type="text/css">
+    <script defer="defer" src="../../apunts.js"></script>
+  </head>
+  <body onload="TIP(2,3);">
+    <header>Introducció a la programació orientada a objectes</header>
+    <section>
+      <h2>Què és CRUD</h2>
+      <p>CRUD són les quatre operacions bàsiques que es fan sobre qualsevol col·lecció de dades. El nom ve de les inicials en anglès:</p>
+      <ul>
+        <li>Create: crea un element nou i l'afegeix a la col·lecció</li>
+        <li>Read: consulta o localitza un element</li>
+        <li>Update: canvia les dades d'un element existent</li>
+        <li>Delete: elimina un element de la col·lecció</li>
+      </ul>
+      <p>Gairebé qualsevol aplicació (una agenda, una botiga, una llista de tasques) es redueix a aquestes quatre operacions sobre algun tipus de dades.</p>
+      <h2>Estructura de la classe gestora</h2>
+      <p>La idea és separar dues coses: els objectes (per exemple, un alumne) i la classe gestora, que és qui guarda la col·lecció i sap com manipular-la.<br>
+        Qui utilitza la classe no toca l'array directament: només crida els mètodes.</p>
+      <h4>L'identificador</h4>
+      <p>Cada objecte necessita un camp que l'identifiqui de manera única (en l'exemple, idalu).<br>
+        Tots els mètodes treballen a partir d'aquest identificador, i per aquest motiu:</p>
+      <ul>
+        <li>no es poden afegir dos objectes amb el mateix identificador;</li>
+        <li>l'identificador no es modifica mai en un modificar.</li>
+      </ul>
+      <h4>El constructor</h4>
+      <p>El constructor només ha d'inicialitzar l'array com a buit:</p>
+      <p class="p_codi">class GestorAlumnes {<br>
+        &nbsp;&nbsp;&nbsp; constructor() {<br>
+        &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.alumnes = [];<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }</p>
+      <h4>Els mètodes</h4>
+      <p class="p_codi">buscar(idalu)</p>
+      <p>Recorre l'array i retorna la posició de l'element que té aquest identificador, o -1 si no el troba.<br>
+        Es comença per aquest mètode perquè tots els altres l'utilitzen.</p>
+      <p class="p_codi">afegir(alumne)</p>
+      <p>Abans d'afegir, cal verificar que no existeixi ja un element amb el mateix identificador.<br>
+        Ho comprovem reutilitzant buscar.</p>
+      <p class="p_codi">modificar(idalu, ...dades)</p>
+      <p>Primer cal verificar que existeix. Si és així, es canvien les dades a la posició trobada.<br>
+        L'idalu arriba com a paràmetre només per localitzar l'element; no es modifica.</p>
+      <p class="p_codi">esborrar(idalu)</p>
+      <p>Igual que en la modificació, primer es verifica que existeix.<br>
+        Per eliminar un element d'un array es fa servir <span class="c_comanda">splice(posició, 1)</span>.</p>
+      <h4>Per què retornem true / false?</h4>
+      <p>Perquè el codi que crida el mètode ha de poder saber si l'operació s'ha fet o no.<br>
+        Així, qui l'utilitza decideix què mostrar a l'usuari (un missatge d'error, per exemple), i la classe no s'ocupa de la interfície.</p>
+      <h3>Exemple d'un classe gestora</h3>
+      <p class="p_codi">class GestorAlumnes {<br>
+        &nbsp; constructor() {<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes = [];<br>
+        &nbsp; }<br>
+        <br>
+        &nbsp; // Retorna la posició a l'array o -1 si no el troba<br>
+        &nbsp; buscar(idalu) {<br>
+        &nbsp;&nbsp;&nbsp; for (let i = 0; i &lt; this.alumnes.length; i++) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (this.alumnes[i].idalu === idalu) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return i;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; return -1;<br>
+        &nbsp; }<br>
+        <br>
+        &nbsp; // Afegeix l'alumne només si no existeix ja un amb el mateix idalu<br>
+        &nbsp; afegir(alumne) {<br>
+        &nbsp;&nbsp;&nbsp; if (this.buscar(alumne.idalu) !== -1) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return false; // ja existeix<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes.push(alumne);<br>
+        &nbsp;&nbsp;&nbsp; return true;<br>
+        &nbsp; }<br>
+        <br>
+        &nbsp; // Modifica les dades d'un alumne existent (l'idalu no es modifica)<br>
+        &nbsp; modificar(idalu, nouNom, nousCognoms, novaEdat) {<br>
+        &nbsp;&nbsp;&nbsp; const pos = this.buscar(idalu);<br>
+        &nbsp;&nbsp;&nbsp; if (pos === -1) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return false; // no existeix<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes[pos].nom = nouNom;<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes[pos].cognoms = nousCognoms;<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes[pos].edat = novaEdat;<br>
+        &nbsp;&nbsp;&nbsp; return true;<br>
+        &nbsp; }<br>
+        <br>
+        &nbsp; // Esborra l'alumne si existeix<br>
+        &nbsp; esborrar(idalu) {<br>
+        &nbsp;&nbsp;&nbsp; const pos = this.buscar(idalu);<br>
+        &nbsp;&nbsp;&nbsp; if (pos === -1) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return false; // no existeix<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; this.alumnes.splice(pos, 1);<br>
+        &nbsp;&nbsp;&nbsp; return true;<br>
+        &nbsp; }<br>
+        }</p>
+      <h4>Exemple d'ús</h4>
+      <p class="p_codi">const gestor = new GestorAlumnes();<br>
+        <br>
+        gestor.afegir({ idalu: 1, nom: "Anna", cognoms: "Puig Ferrer", edat: 20 }); // true<br>
+        gestor.afegir({ idalu: 1, nom: "Pere", cognoms: "Soler", edat: 22 });&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // false (duplicat)<br>
+        <br>
+        gestor.buscar(1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // 0<br>
+        gestor.buscar(99);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // -1<br>
+        <br>
+        gestor.modificar(1, "Anna", "Puig Vidal", 21); // true<br>
+        gestor.modificar(99, "X", "Y", 0);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // false<br>
+        <br>
+        gestor.esborrar(1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // true<br>
+        gestor.esborrar(1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // false (ja no existeix)</p>
+      <h3>Errors habituals</h3>
+      <ul>
+        <li>Oblidar-se de comprovar si existeix l'objecte abans d'afegir-lo (acabariem tenint identificadors duplicats).</li>
+        <li>Utilitzar la posició retornada per buscar sense comprovar si és -1 (la posició -1 donaria un objecte undefined i donaria error al intentar fer canvis).</li>
+        <li>Modificar l'identificador dins de modificar.</li>
+        <li>Escriure = en lloc de == a la comparació dins del bucle.</li>
+        <li>S'ha d'utilitzar <span class="c_comanda">this.</span> amb l'array: sense <em>this</em>, el mètode no troba alumnes.</li>
+      </ul>
+      <footer><br>
+      </footer>
+    </section>
+  </body>
+</html>

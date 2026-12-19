@@ -948,6 +948,7 @@ var modul = [
 			["C","2","Modificadors dels membres d'una classe","uf4/nf1/4004-Modificadors.html"],
 			["C","2","<em>Getters</em> i <em>Setters</em>","uf4/nf1/4005-GettersSetters.html"],
 			["C","2","Objectes compostos","uf4/nf1/4008-Composicio.html"],
+			["C","2","Operacions CRUD","uf4/nf1/4010-CRUD.html"],
 			//["C","2","Conjunts de dades","uf5/nf1/5010-Coleccions.html"],
 
 /*********************************************************/
